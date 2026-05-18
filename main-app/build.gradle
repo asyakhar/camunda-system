@@ -77,11 +77,12 @@ dependencies {
     implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
 
     // --- ИСПРАВЛЕНИЕ: ОФИЦИАЛЬНЫЙ МОСТ ДЛЯ EUREKA + JERSEY 3 ---
-    implementation 'com.netflix.eureka:eureka-client-jersey3'
-
+    implementation 'com.netflix.eureka:eureka-client-jersey3:2.0.0'
+    implementation 'com.sun.jersey.contribs:jersey-apache-client4:1.19.4'
     // CAMUNDA
     implementation 'org.camunda.bpm.springboot:camunda-bpm-spring-boot-starter-webapp:7.21.0'
     implementation 'org.camunda.bpm.springboot:camunda-bpm-spring-boot-starter-rest:7.21.0'
+    implementation 'org.camunda.bpm.springboot:camunda-bpm-spring-boot-starter:7.21.0'
 
     // GRAFANA CLOUD (Метрики Spring Boot)
     implementation 'org.springframework.boot:spring-boot-starter-actuator'

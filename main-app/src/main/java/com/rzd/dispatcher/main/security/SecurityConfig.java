@@ -35,8 +35,25 @@ public class SecurityConfig {
                     corsConfiguration.setAllowedHeaders(List.of("*"));
                     return corsConfiguration;
                 }))
-                .authorizeHttpRequests(auth -> auth
 
+                // ВАЖНО: Разрешаем Camunda загружать интерфейс во фреймах (sameOrigin)
+                .headers(headers -> headers
+                        .frameOptions(frame -> frame.sameOrigin())
+                )
+
+                .authorizeHttpRequests(auth -> auth
+                        // Полный набор путей для веб-интерфейса, ресурсов и REST API Camunda
+                        .requestMatchers(
+                                "/camunda/**",
+                                "/camunda-welcome",
+                                "/camunda-welcome/**",
+                                "/engine-rest/**",
+                                "/api/engine/**",
+                                "/app/**",
+                                "/lib/**"
+                        ).permitAll()
+
+                        // Ваши существующие правила разрешений
                         .requestMatchers(
                                 "/api/auth/**",
                                 "/api/dispatcher/pricing/calculate",
@@ -49,8 +66,10 @@ public class SecurityConfig {
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
+
+                // ВАЖНО: Меняем STATELESS на IF_REQUIRED, чтобы работала веб-авторизация Camunda
                 .sessionManagement(sess -> sess
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 )
                 .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

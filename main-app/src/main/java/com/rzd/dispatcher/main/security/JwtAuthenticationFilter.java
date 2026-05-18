@@ -67,4 +67,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return; 
         }
     }
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return path.startsWith("/camunda") ||
+                path.startsWith("/engine-rest") ||
+                path.startsWith("/app/") ||
+                path.startsWith("/lib/");
+    }
 }

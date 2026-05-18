@@ -92,6 +92,25 @@ services:
       SPRING_RABBITMQ_PORT: "5672"
       SPRING_RABBITMQ_USERNAME: guest
       SPRING_RABBITMQ_PASSWORD: guest
+
+      # --- НАСТРОЙКИ CAMUNDA ---
+      CAMUNDA_BPM_ADMIN_USER_ID: "admin"
+      CAMUNDA_BPM_ADMIN_USER_PASSWORD: "admin"
+      CAMUNDA_BPM_ADMIN_USER_FIRST_NAME: "Admin"
+      CAMUNDA_BPM_DATABASE_SCHEMA_UPDATE: "true"
+
+      # --- НАСТРОЙКИ GRAFANA И АКТЮАТОРА ---
+      # Включаем сбор метрик
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,prometheus,metrics"
+      MANAGEMENT_METRICS_EXPORT_OTLP_ENABLED: "true"
+      MANAGEMENT_OTLP_METRICS_EXPORT_URL: "https://otlp-gateway-prod-eu-north-0.grafana.net/otlp/v1/metrics"
+      # Токен авторизации (Обычно пишется как "Basic длинный_набор_символов")
+      MANAGEMENT_OTLP_METRICS_EXPORT_HEADERS_AUTHORIZATION: "Basic MTY0OTQ0NTpnbGNfZXlKdklqb2lNVGMzTVRJek1pSXNJbTRpT2lKbmNuVjZhUzEyWlhwcElpd2lheUk2SW5JeFZERTRUVVZ4VEUweU5UWnNOSEJDYkROaFQxb3dPU0lzSW0waU9uc2ljaUk2SW5CeWIyUXRaWFV0Ym05eWRHZ3RNQ0o5ZlE9PQ=="
+      SPRING_JERSEY_TYPE: "filter"
+      SPRING_APPLICATION_NAME: "main-app"
+      SPRING_MAIN_ALLOW_BEAN_DEFINITION_OVERRIDING: "true"
+      EUREKA_CLIENT_TRANSPORT_CLIENT_TYPE: "resttemplate"
+      EUREKA_CLIENT_JERSEY_ENABLED: "false"
     depends_on:
       postgres:
         condition: service_healthy
